@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha Naval — Jogo</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/game.css" />
+</head>
+<body>
+  <div class="ocean-bg">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <!-- ── TELA: Aguardando oponente (criador aguarda) ── -->
+  <div id="tela-aguardando-jogo" class="overlay-tela hidden">
+    <div class="overlay-card">
+      <div class="radar-pulse large"></div>
+      <h2>Aguardando oponente...</h2>
+      <p>Compartilhe o link abaixo:</p>
+      <div class="link-box" style="margin-top:1rem">
+        <span id="link-sala-jogo"></span>
+        <button id="btn-copiar-jogo" class="btn btn-copy">Copiar</button>
+      </div>
+      <span id="copiado-msg-jogo" class="hidden" style="color:#2dc653;font-size:.82rem;margin-top:.4rem;display:block">✓ Copiado!</span>
+    </div>
+  </div>
+
+  <!-- ── TELA: Fase de Posicionamento ── -->
+  <div id="tela-posicionamento" class="hidden">
+    <header class="status-bar">
+      <span class="sala-tag">⚓ <span id="pos-sala-id"></span></span>
+      <span id="pos-status" class="status-msg pulsar">Posicione seus navios</span>
+      <span id="pos-vs"></span>
+    </header>
+
+    <div class="posicionamento-layout">
+      <div class="painel-navios">
+        <h3>Seus navios</h3>
+        <div id="lista-navios"></div>
+        <div class="pos-acoes">
+          <button id="btn-girar" class="btn btn-secondary">
+            <span id="icone-orientacao">↔</span> Girar (Espaço)
+          </button>
+          <button id="btn-desfazer" class="btn btn-ghost" disabled>↩ Desfazer</button>
+        </div>
+        <button id="btn-pronto" class="btn btn-primary" disabled>
+          ⚓ Estou Pronto!
+        </button>
+        <div id="pos-oponente-status" class="oponente-status hidden">
+          <span class="dot-pulse"></span> Oponente posicionando...
+        </div>
+      </div>
+
+      <div class="tabuleiro-wrap">
+        <h2>Seu Mar</h2>
+        <div id="tabuleiro-posicionamento" class="tabuleiro grade-com-labels"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TELA: Batalha ── -->
+  <div id="tela-batalha" class="hidden">
+    <header class="status-bar">
+      <span class="sala-tag">⚓ <span id="bat-sala-id"></span></span>
+      <span id="bat-status" class="status-msg"></span>
+      <span id="bat-vs" class="vs-info"></span>
+    </header>
+
+    <div class="batalha-layout">
+      <section class="lado meu-lado">
+        <div class="lado-header">
+          <h2>Seu Mar</h2>
+          <div id="meus-navios-badges" class="navios-badges"></div>
+        </div>
+        <div id="meu-tabuleiro" class="tabuleiro grade-com-labels"></div>
+      </section>
+
+      <div class="divisor-central">
+        <div class="vs-badge">VS</div>
+        <div id="log-ataque" class="log-ataque"></div>
+      </div>
+
+      <section class="lado lado-oponente">
+        <div class="lado-header">
+          <h2>Mar Inimigo</h2>
+          <div id="navios-oponente-badges" class="navios-badges"></div>
+        </div>
+        <div id="tabuleiro-oponente" class="tabuleiro grade-com-labels"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ── OVERLAY: Fim de Jogo ── -->
+  <div id="overlay-fim" class="overlay-tela hidden">
+    <div class="overlay-card fim-card">
+      <div id="fim-icone" class="fim-icone"></div>
+      <h2 id="fim-titulo"></h2>
+      <p id="fim-descricao"></p>
+      <button onclick="window.location.href='/'" class="btn btn-primary" style="margin-top:2rem">
+        Jogar Novamente
+      </button>
+    </div>
+  </div>
+
+  <!-- ── OVERLAY: Erro / Oponente Saiu ── -->
+  <div id="overlay-oponente-saiu" class="overlay-tela hidden">
+    <div class="overlay-card">
+      <div style="font-size:3rem;margin-bottom:1rem">🚢</div>
+      <h2>Oponente desconectou</h2>
+      <p>Sua vitória por abandono!</p>
+      <button onclick="window.location.href='/'" class="btn btn-primary" style="margin-top:2rem">
+        Início
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/board.js"></script>
+  <script src="/js/ships.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>

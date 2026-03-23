@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batalha Naval</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="ocean-bg">
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+  </div>
+
+  <main class="lobby-container">
+    <div class="lobby-card">
+      <div class="logo">
+        <span class="logo-icon">⚓</span>
+        <h1>BATALHA<br/><span class="logo-sub">NAVAL</span></h1>
+      </div>
+
+      <div id="tela-inicial">
+        <div class="input-group">
+          <label for="nome">Seu nome de guerra</label>
+          <input type="text" id="nome" placeholder="Capitão..." maxlength="20" autocomplete="off" />
+        </div>
+        <div class="botoes-acao">
+          <button id="btn-criar" class="btn btn-primary">Criar Partida</button>
+          <div class="ou-divisor"><span>ou</span></div>
+          <p class="dica-link">Tem um link? Acesse diretamente pelo browser.</p>
+        </div>
+      </div>
+
+      <div id="tela-aguardando" class="hidden">
+        <div class="aguardando-info">
+          <div class="radar-pulse"></div>
+          <p>Aguardando oponente...</p>
+        </div>
+        <div class="link-compartilhar">
+          <label>Compartilhe este link com seu oponente:</label>
+          <div class="link-box">
+            <span id="link-sala"></span>
+            <button id="btn-copiar" class="btn btn-copy">Copiar</button>
+          </div>
+          <span id="copiado-msg" class="hidden">✓ Copiado!</span>
+        </div>
+      </div>
+
+      <div id="tela-entrar" class="hidden">
+        <p class="convite-msg">Você foi convidado para uma batalha!</p>
+        <div class="input-group">
+          <label for="nome-entrar">Seu nome de guerra</label>
+          <input type="text" id="nome-entrar" placeholder="Capitão..." maxlength="20" autocomplete="off" />
+        </div>
+        <button id="btn-entrar" class="btn btn-primary">Entrar na Batalha</button>
+      </div>
+
+      <div id="msg-erro" class="erro-msg hidden"></div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/lobby.js"></script>
+</body>
+</html>
